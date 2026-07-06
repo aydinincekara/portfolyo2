@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ders sonu portfolyom | [adiniz-soyadiniz]</title>
+<meta name="description" content="Gençlik Merkezi Bilişim Atölyesi ders sonu öğrenci portfolyosu — Python, oyun geliştirme, web & AR, 3D üretim.">
+
+<!-- ════════════════════════════════════════════════════════════════
+     🎓 ÖĞRENCİ PORTFOLYO ŞABLONU — NASIL KULLANILIR?
+     1) Bu dosyayı kopyalayın, adını index.html olarak koruyun.
+     2) Turuncu  // TODO:  yazan her yeri KENDİ bilginizle değiştirin.
+     3) ✏️ DÜZENLE yorumlarını takip edin, işiniz bitince yorumları silin.
+     4) Görsellerinizi "gorseller" klasörüne koyup <img> etiketlerini açın.
+     5) GitHub'da TAMAMEN KÜÇÜK HARFLİ bir depo açın (örn: portfolyom)
+        ve Pages'ten yayınlayın → kullaniciadi.github.io/portfolyom
+   ════════════════════════════════════════════════════════════════ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────
+   TASARIM DEĞİŞKENLERİ (renkleri buradan kişiselleştirebilirsiniz)
+   ───────────────────────────────────────────── */
+:root{
+  --murekkep:#16213e;      /* koyu lacivert — IDE gecesi */
+  --murekkep-2:#1d2a4d;
+  --kagit:#f6f4ef;         /* sıcak kâğıt beyazı */
+  --turuncu:#ff7a18;       /* filament turuncusu — imza rengi */
+  --turuncu-koyu:#e05f00;
+  --cam:#2ec4b6;           /* sözdizimi camgöbeği */
+  --gri:#5c6672;
+  --cizgi:#ddd6c7;
+  --cizgi-koyu:#2b3a63;
+  --govde:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --baslik:"Space Grotesk",var(--govde);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--govde);
+  background:var(--kagit);
+  color:var(--murekkep);
+  line-height:1.65;
+  font-size:17px;
+}
+
+/* ── Genel yapı: her <section class="sayfa"> = 1 portfolyo sayfası ── */
+.sayfa{
+  min-height:100vh;
+  padding:110px 24px 80px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.icerik{width:min(1060px,100%)}
+.sayfa.koyu{background:var(--murekkep);color:var(--kagit)}
+.sayfa.koyu .kurusun{color:#aeb6c9}
+
+/* mono sayfa etiketi — sol üst köşe */
+.sayfa-no{
+  position:absolute;top:84px;left:24px;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+  color:var(--gri);
+}
+.sayfa.koyu .sayfa-no{color:#7f8bb0}
+.sayfa-no b{color:var(--turuncu);font-weight:500}
+
+/* Tipografi */
+h1,h2,h3{font-family:var(--baslik);line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;margin-bottom:.6em}
+h3{font-size:1.12rem;font-weight:700;margin-bottom:.35em}
+p{max-width:68ch}
+.kurusun{color:var(--gri)}
+.giris{font-size:1.06rem;margin-bottom:1.6rem}
+
+.gozkasi{ /* bölüm üstü küçük mono etiket */
+  font-family:var(--mono);font-size:.78rem;font-weight:500;
+  letter-spacing:.14em;text-transform:lowercase;
+  color:var(--turuncu);display:block;margin-bottom:.9rem;
+}
+
+/* ── İMZA ÖĞESİ: kod yorumu görünümlü TODO alanları ── */
+.todo{
+  font-family:var(--mono);font-size:.9em;font-weight:500;
+  color:var(--turuncu-koyu);
+  background:rgba(255,122,24,.10);
+  border:1px dashed rgba(255,122,24,.55);
+  border-radius:6px;padding:.08em .5em;
+  white-space:normal;
+}
+.sayfa.koyu .todo{color:#ffb072;background:rgba(255,122,24,.12)}
+
+/* Görsel yer tutucu kutusu */
+.gorsel-yeri{
+  border:2px dashed var(--cizgi);border-radius:14px;
+  background:rgba(255,255,255,.5);
+  padding:2.2rem 1.4rem;text-align:center;
+  display:flex;flex-direction:column;gap:.5rem;align-items:center;
+  margin:1.4rem 0;
+}
+.sayfa.koyu .gorsel-yeri{border-color:var(--cizgi-koyu);background:rgba(255,255,255,.03)}
+.gorsel-yeri .gy-ikon{font-size:2rem}
+.gorsel-yeri .gy-kod{
+  font-family:var(--mono);font-size:.74rem;color:var(--gri);
+  background:rgba(0,0,0,.05);padding:.3em .7em;border-radius:6px;
+}
+.sayfa.koyu .gorsel-yeri .gy-kod{background:rgba(255,255,255,.07);color:#9aa3bd}
+
+/* Kod blokları */
+pre{
+  background:var(--murekkep);color:#e8ecf6;
+  font-family:var(--mono);font-size:.82rem;line-height:1.6;
+  border-radius:14px;padding:1.3rem 1.4rem;overflow-x:auto;
+  border:1px solid var(--cizgi-koyu);margin:1.2rem 0;
+}
+.sayfa.koyu pre{background:#0e1730}
+pre .c{color:#7f8bb0}      /* yorum */
+pre .k{color:var(--turuncu)} /* anahtar kelime */
+pre .s{color:#ffd27f}      /* string */
+pre .f{color:var(--cam)}   /* fonksiyon/sınıf */
+
+/* Kart ızgaraları */
+.izgara{display:grid;gap:1rem;margin-top:1.4rem}
+.izgara.iki{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.izgara.uc{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.izgara.dort{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kart{
+  background:#fff;border:1px solid var(--cizgi);border-radius:14px;
+  padding:1.25rem 1.25rem 1.35rem;
+}
+.sayfa.koyu .kart{background:var(--murekkep-2);border-color:var(--cizgi-koyu)}
+.kart .ikon{font-size:1.5rem;display:block;margin-bottom:.5rem}
+.kart p{font-size:.92rem}
+.kart .mini-kod{
+  font-family:var(--mono);font-size:.74rem;color:var(--cam);
+  display:block;margin-top:.6rem;
+}
+
+/* ── Üretim hattı diyagramı ── */
+.hat{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch;
+  margin-top:1.8rem;
+}
+.hat .dugum{
+  flex:1 1 190px;background:var(--murekkep-2);
+  border:1px solid var(--cizgi-koyu);border-radius:14px;
+  padding:1.1rem 1rem;position:relative;
+  opacity:0;transform:translateY(12px);
+  animation:belir .6s ease forwards;
+}
+.hat .dugum:nth-child(1){animation-delay:.15s}
+.hat .dugum:nth-child(2){animation-delay:.45s}
+.hat .dugum:nth-child(3){animation-delay:.75s}
+.hat .dugum:nth-child(4){animation-delay:1.05s}
+@keyframes belir{to{opacity:1;transform:none}}
+.hat .dugum .no{
+  font-family:var(--mono);font-size:.7rem;color:var(--turuncu);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;
+}
+.hat .dugum h3{font-size:1rem;color:var(--kagit)}
+.hat .dugum p{font-size:.82rem;color:#aeb6c9;margin-top:.25rem}
+.hat .dugum::after{
+  content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);
+  color:var(--turuncu);font-weight:700;z-index:2;
+}
+.hat .dugum:last-child::after{content:""}
+
+/* Adım akışı (yatay 3-4 adım) */
+.akis{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.4rem}
+.akis .adim{
+  flex:1 1 200px;background:#fff;border:1px solid var(--cizgi);
+  border-radius:14px;padding:1.1rem;position:relative;
+}
+.sayfa.koyu .akis .adim{background:var(--murekkep-2);border-color:var(--cizgi-koyu)}
+.akis .adim .top{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--turuncu);color:#fff;font-family:var(--mono);
+  font-weight:700;display:flex;align-items:center;justify-content:center;
+  margin-bottom:.6rem;font-size:.85rem;
+}
+.akis .adim p{font-size:.88rem}
+
+/* Beceri çubukları — width'i --seviye ile düzenleyin */
+.beceri{margin-bottom:1.05rem}
+.beceri .ust{
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:.8rem;margin-bottom:.35rem;
+}
+.beceri .yol{height:10px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.beceri .dolgu{
+  height:100%;width:var(--seviye,50%);
+  background:linear-gradient(90deg,var(--turuncu),#ffb072);
+  border-radius:99px;
+}
+
+/* Zaman çizelgesi */
+.zaman{list-style:none;margin-top:1.6rem;position:relative;padding-left:26px}
+.zaman::before{
+  content:"";position:absolute;left:7px;top:6px;bottom:6px;
+  width:2px;background:var(--cizgi);
+}
+.zaman li{position:relative;padding:0 0 1.5rem 14px}
+.zaman li::before{
+  content:"";position:absolute;left:-26px;top:6px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--kagit);border:4px solid var(--turuncu);
+}
+.zaman .tarih{font-family:var(--mono);font-size:.75rem;color:var(--gri);display:block}
+.zaman h3{margin:.15rem 0 .1rem}
+.zaman p{font-size:.92rem}
+
+/* QR yer tutucu */
+.qr{
+  width:190px;height:190px;border:3px dashed var(--turuncu);
+  border-radius:16px;display:flex;flex-direction:column;gap:.4rem;
+  align-items:center;justify-content:center;text-align:center;
+  font-family:var(--mono);font-size:.75rem;color:var(--turuncu);
+  background:rgba(255,122,24,.06);flex:none;
+}
+.qr span{font-size:2rem}
+
+/* URL kutusu */
+.url-kutu{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--mono);font-size:.9rem;
+  background:#fff;border:1px solid var(--cizgi);border-radius:99px;
+  padding:.55em 1.1em;margin-top:1rem;
+}
+.sayfa.koyu .url-kutu{background:var(--murekkep-2);border-color:var(--cizgi-koyu)}
+.url-kutu .nokta{width:9px;height:9px;border-radius:50%;background:var(--cam);flex:none}
+
+/* Tablolar */
+table{border-collapse:collapse;width:100%;margin-top:1.2rem;font-size:.92rem}
+th,td{border:1px solid var(--cizgi);padding:.6em .9em;text-align:left}
+.sayfa.koyu th,.sayfa.koyu td{border-color:var(--cizgi-koyu)}
+th{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--gri);font-weight:500}
+.sayfa.koyu th{color:#9aa3bd}
+
+/* İki sütunlu düzen */
+.yanyana{display:grid;gap:2rem;grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:820px){.yanyana{grid-template-columns:1fr}}
+
+/* ── Üst gezinme çubuğu ── */
+nav{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  background:rgba(246,244,239,.9);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--cizgi);
+}
+nav .ic{
+  width:min(1160px,100%);margin:auto;
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 24px;
+}
+nav .marka{font-family:var(--mono);font-size:.85rem;font-weight:700}
+nav .marka b{color:var(--turuncu)}
+nav .ilerleme{
+  flex:1;height:4px;background:var(--cizgi);border-radius:99px;overflow:hidden;
+}
+nav .ilerleme i{display:block;height:100%;width:0;background:var(--turuncu);transition:width .15s}
+nav .sayac{font-family:var(--mono);font-size:.78rem;color:var(--gri);white-space:nowrap}
+nav .menu-btn{
+  font-family:var(--mono);font-size:.78rem;cursor:pointer;
+  background:var(--murekkep);color:var(--kagit);border:0;
+  border-radius:8px;padding:.45em .9em;
+}
+nav .menu-btn:focus-visible{outline:3px solid var(--turuncu);outline-offset:2px}
+
+/* İçindekiler paneli */
+#icindekiler{
+  position:fixed;inset:0;z-index:60;background:var(--murekkep);color:var(--kagit);
+  padding:90px 24px 40px;overflow:auto;display:none;
+}
+#icindekiler.acik{display:block}
+#icindekiler .kapat{
+  position:absolute;top:22px;right:24px;
+  background:none;border:1px solid var(--cizgi-koyu);color:var(--kagit);
+  font-family:var(--mono);border-radius:8px;padding:.45em .9em;cursor:pointer;
+}
+#icindekiler ol{
+  width:min(720px,100%);margin:auto;list-style:none;
+  columns:2;column-gap:2.5rem;
+}
+@media(max-width:640px){#icindekiler ol{columns:1}}
+#icindekiler a{
+  display:block;color:var(--kagit);text-decoration:none;
+  font-family:var(--mono);font-size:.92rem;
+  padding:.55em 0;border-bottom:1px solid var(--cizgi-koyu);
+}
+#icindekiler a b{color:var(--turuncu);margin-right:.6em;font-weight:500}
+#icindekiler a:hover{color:var(--turuncu)}
+
+/* Öğrenci rehberi bandı (yayınlamadan önce silin) */
+.rehber{
+  background:#fff7ec;border-bottom:2px solid var(--turuncu);
+  padding:86px 24px 18px;font-size:.9rem;
+}
+.rehber .ic{width:min(1060px,100%);margin:auto}
+.rehber b{color:var(--turuncu-koyu)}
+
+/* Kaydırma animasyonu */
+.belir-js{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.belir-js.goster{opacity:1;transform:none}
+
+/* Bağlantı ve buton */
+a{color:var(--turuncu-koyu)}
+.sayfa.koyu a{color:#ffb072}
+:focus-visible{outline:3px solid var(--turuncu);outline-offset:2px;border-radius:4px}
+
+footer{
+  background:var(--murekkep);color:#aeb6c9;text-align:center;
+  font-family:var(--mono);font-size:.75rem;padding:1.4rem;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .belir-js{opacity:1;transform:none}
+}
+
+/* ── Yazdırma: her bölüm gerçek bir sayfa olur ── */
+@media print{
+  nav,.rehber,#icindekiler{display:none!important}
+  .sayfa{min-height:auto;padding:30px 0;page-break-after:always}
+  .sayfa.koyu{background:#fff;color:var(--murekkep)}
+  pre{background:#eef1f8;color:#16213e;border-color:#ccd}
+}
+</style>
+</head>
+<body>
+
+<!-- ── GEZİNME ── -->
+<nav>
+  <div class="ic">
+    <span class="marka">portfolyo<b>.html</b></span>
+    <div class="ilerleme" aria-hidden="true"><i id="cubuk"></i></div>
+    <span class="sayac">sayfa <span id="aktif">01</span>/17</span>
+    <button class="menu-btn" onclick="menuAc(true)">içindekiler</button>
+  </div>
+</nav>
+
+<div id="icindekiler" role="dialog" aria-label="İçindekiler">
+  <button class="kapat" onclick="menuAc(false)">kapat ✕</button>
+  <ol>
+    <li><a href="#s01" onclick="menuAc(false)"><b>01</b>kapak</a></li>
+    <li><a href="#s02" onclick="menuAc(false)"><b>02</b>hakkımda</a></li>
+    <li><a href="#s03" onclick="menuAc(false)"><b>03</b>üretim hattım</a></li>
+    <li><a href="#s04" onclick="menuAc(false)"><b>04</b>python & algoritma</a></li>
+    <li><a href="#s05" onclick="menuAc(false)"><b>05</b>oop mimarim</a></li>
+    <li><a href="#s06" onclick="menuAc(false)"><b>06</b>python projem</a></li>
+    <li><a href="#s07" onclick="menuAc(false)"><b>07</b>görsel arayüz</a></li>
+    <li><a href="#s08" onclick="menuAc(false)"><b>08</b>oyun projem</a></li>
+    <li><a href="#s09" onclick="menuAc(false)"><b>09</b>web teknolojilerim</a></li>
+    <li><a href="#s10" onclick="menuAc(false)"><b>10</b>github pages yayınım</a></li>
+    <li><a href="#s11" onclick="menuAc(false)"><b>11</b>ar sergim</a></li>
+    <li><a href="#s12" onclick="menuAc(false)"><b>12</b>blender modellerim</a></li>
+    <li><a href="#s13" onclick="menuAc(false)"><b>13</b>tarama & 3d baskı</a></li>
+    <li><a href="#s14" onclick="menuAc(false)"><b>14</b>unity dijital ikiz</a></li>
+    <li><a href="#s15" onclick="menuAc(false)"><b>15</b>beceri haritam</a></li>
+    <li><a href="#s16" onclick="menuAc(false)"><b>16</b>zaman çizelgem</a></li>
+    <li><a href="#s17" onclick="menuAc(false)"><b>17</b>iletişim & hedefler</a></li>
+  </ol>
+</div>
+
+<!-- ✂️ SİLİNECEK: Portfolyonuzu doldurunca bu bandı komple silin -->
+<div class="rehber">
+  <div class="ic">
+    <b>📌 Öğrenci Rehberi:</b> Turuncu kesikli <span class="todo">// TODO</span> alanlarını
+    kendi bilgilerinizle değiştirin, kesikli görsel kutularının yerine kendi ekran
+    görüntülerinizi ekleyin (<code>&lt;img&gt;</code> etiketleri hazır), sonra bu bandı silin.
+    Yayınlarken depo adınız <b>tamamen küçük harf</b> olsun.
+  </div>
+</div>
+
+<!-- ════════ SAYFA 01 · KAPAK ════════ -->
+<section class="sayfa koyu" id="s01">
+  <span class="sayfa-no">sayfa <b>01</b>/17 · kapak.html</span>
+  <div class="icerik">
+    <span class="gozkasi">gençlik merkezi · bilişim atölyesi · 2026–2027</span>
+    <h1>ders sonu<br>portfolyom<span style="color:var(--turuncu)">.</span></h1>
+    <!-- ✏️ DÜZENLE: adınızı ve tanıtım cümlenizi yazın -->
+    <p class="giris" style="margin-top:1.2rem">
+      <span class="todo">// TODO: Adınız Soyadınız</span><br>
+      <span class="todo">// TODO: Kendinizi bir cümleyle tanıtın — örn: "Kod yazan, oyun kuran, ürettiğini elinde tutan bir teknoloji öğrencisiyim."</span>
+    </p>
+
+    <div class="hat" aria-label="Dönem boyunca izlediğim üretim hattı">
+      <div class="dugum"><span class="no">aşama_01</span><h3>🐍 python & oop</h3><p>Algoritma kurdum, sınıf mimarisi tasarladım.</p></div>
+      <div class="dugum"><span class="no">aşama_02</span><h3>🎮 görsel & oyun</h3><p>Kodumu arayüze ve oyuna dönüştürdüm.</p></div>
+      <div class="dugum"><span class="no">aşama_03</span><h3>🌐 web & ar</h3><p>Ürettiklerimi web'de ve AR'da yayınladım.</p></div>
+      <div class="dugum"><span class="no">aşama_04</span><h3>🧊 3d üretim</h3><p>Dijital modelimi elimde tutulur hale getirdim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 02 · HAKKIMDA ════════ -->
+<section class="sayfa" id="s02">
+  <span class="sayfa-no">sayfa <b>02</b>/17 · hakkimda.html</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">// kim bu geliştirici?</span>
+    <h2>Hakkımda</h2>
+    <div class="yanyana">
+      <div>
+        <!-- ✏️ DÜZENLE: 3-4 cümlelik kendi hikâyenizi yazın -->
+        <p class="giris"><span class="todo">// TODO: Kendinizden bahsedin — yaşınız, okulunuz, teknolojiyle nasıl tanıştığınız, bu atölyeye neden katıldığınız. Samimi ve kısa olsun.</span></p>
+        <div class="izgara uc">
+          <div class="kart"><span class="ikon">🎯</span><h3>Hedefim</h3><p><span class="todo">// TODO: örn. Oyun geliştiricisi olmak</span></p></div>
+          <div class="kart"><span class="ikon">❤️</span><h3>İlgi Alanım</h3><p><span class="todo">// TODO: örn. Robotik, pixel art</span></p></div>
+          <div class="kart"><span class="ikon">⚡</span><h3>Süper Gücüm</h3><p><span class="todo">// TODO: örn. Pes etmemek</span></p></div>
+        </div>
+      </div>
+      <figure class="gorsel-yeri">
+        <div class="gy-ikon">🙂</div>
+        <p class="kurusun">Buraya bir fotoğrafınızı veya avatarınızı ekleyin</p>
+        <span class="gy-kod">&lt;img src="gorseller/ben.png" alt="Fotoğrafım" width="100%"&gt;</span>
+        <!-- ✏️ DÜZENLE: Bu <figure> bloğunu silip yukarıdaki img etiketini yapıştırın -->
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 03 · ÜRETİM HATTIM ════════ -->
+<section class="sayfa koyu" id="s03">
+  <span class="sayfa-no">sayfa <b>03</b>/17 · uretim-hatti.html</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">// fikirden ürüne giden yol</span>
+    <h2>Üretim Hattım</h2>
+    <p class="giris">Bu dönem tek bir fikri dört farklı hayata taşıdım: önce <b>kod</b> oldu,
+    sonra <b>ekranda görünen bir arayüz</b>, sonra telefonda canlanan bir <b>AR deneyimi</b>,
+    en sonunda da <b>elimde tuttuğum fiziksel bir nesne</b>. Aşağıdaki hat, bu portfolyonun
+    haritasıdır — her durak ilerideki sayfalarda kanıtlarıyla anlatılıyor.</p>
+
+    <div class="akis">
+      <div class="adim"><span class="top">1</span><h3>Algoritma</h3><p>Problemi Python ile adım adım çözülebilir hale getirdim. <em>(Sayfa 04–06)</em></p></div>
+      <div class="adim"><span class="top">2</span><h3>Görselleştirme</h3><p>Aynı kodu arayüze ve oyun mekaniğine dönüştürdüm. <em>(Sayfa 07–08)</em></p></div>
+      <div class="adim"><span class="top">3</span><h3>Yayın</h3><p>Web sitemi kodladım, GitHub Pages'te yayınladım, AR ile sergiledim. <em>(Sayfa 09–11)</em></p></div>
+      <div class="adim"><span class="top">4</span><h3>Üretim</h3><p>Blender'da modelledim, 3D bastım, Unity'de dijital ikizini kurdum. <em>(Sayfa 12–14)</em></p></div>
+    </div>
+
+    <figure class="gorsel-yeri">
+      <div class="gy-ikon">🗺️</div>
+      <p class="kurusun">İsteğe bağlı: dört aşamayı gösteren kendi çiziminizi/şemanızı ekleyin</p>
+      <span class="gy-kod">&lt;img src="gorseller/uretim-hatti.png" alt="Üretim hattı şemam"&gt;</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 04 · PYTHON & ALGORİTMA ════════ -->
+<section class="sayfa" id="s04">
+  <span class="sayfa-no">sayfa <b>04</b>/17 · bolum-1.py</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 1 · python ile algoritmik temeller</span>
+    <h2>Bilgisayara Değil, Probleme Odaklanmayı Öğrendim</h2>
+    <p class="giris">Kodlamanın ezber değil, <b>düşünme biçimi</b> olduğunu bu bölümde kavradım.
+    Bir problemi küçük adımlara bölmeyi, her adımı Python'a anlatmayı ve hata aldığımda
+    panik yerine <b>hata mesajını okumayı</b> öğrendim. Aşağıdaki dört yapı taşı,
+    yazdığım her programın temelini oluşturdu:</p>
+
+    <div class="izgara dort">
+      <div class="kart"><span class="ikon">📦</span><h3>Değişkenler</h3><p>Veriyi isimlendirip saklamak.</p><span class="mini-kod">can = 100</span></div>
+      <div class="kart"><span class="ikon">🔁</span><h3>Döngüler</h3><p>Tekrarı bilgisayara devretmek.</p><span class="mini-kod">for adim in range(10):</span></div>
+      <div class="kart"><span class="ikon">🧩</span><h3>Fonksiyonlar</h3><p>Çözümü yeniden kullanmak.</p><span class="mini-kod">def hasar_al(miktar):</span></div>
+      <div class="kart"><span class="ikon">🗂️</span><h3>Veri Yapıları</h3><p>Bilgiyi düzenli tutmak.</p><span class="mini-kod">envanter = ["kılıç"]</span></div>
+    </div>
+
+    <!-- ✏️ DÜZENLE: bu bölümde EN çok zorlandığınız ve aştığınız bir anı yazın -->
+    <p style="margin-top:1.4rem"><b>En çok zorlandığım an:</b>
+    <span class="todo">// TODO: örn. "İç içe döngülerde kayboldum; kâğıda çizerek adım adım takip etmeyi öğrenince çözüldü."</span></p>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 05 · OOP MİMARİM ════════ -->
+<section class="sayfa koyu" id="s05">
+  <span class="sayfa-no">sayfa <b>05</b>/17 · oop.py</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 1 · nesne tabanlı programlama</span>
+    <h2>Dünyayı Sınıflarla Modellemek</h2>
+    <p class="giris">OOP ile kod yazmayı bırakıp <b>sistem tasarlamaya</b> başladım.
+    Oyunumdaki her varlığı bir sınıf olarak düşündüm: ortak özellikler
+    <b>Karakter</b> sınıfında toplandı, <b>Oyuncu</b> ve <b>Düşman</b> bu mirası
+    devralıp kendi davranışlarını ekledi.</p>
+
+    <div class="yanyana">
+      <!-- Görsel anlatım: sınıf hiyerarşisi şeması (SVG) -->
+      <svg viewBox="0 0 420 300" role="img" aria-label="Kalıtım şeması: Karakter sınıfından Oyuncu ve Düşman türer" style="width:100%;max-width:420px">
+        <defs>
+          <marker id="ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#ff7a18"/>
+          </marker>
+        </defs>
+        <rect x="120" y="16" width="180" height="66" rx="12" fill="#1d2a4d" stroke="#ff7a18" stroke-width="2"/>
+        <text x="210" y="43" text-anchor="middle" fill="#f6f4ef" font-family="JetBrains Mono" font-size="15" font-weight="700">Karakter</text>
+        <text x="210" y="66" text-anchor="middle" fill="#9aa3bd" font-family="JetBrains Mono" font-size="10">isim · can · hız</text>
+        <line x1="160" y1="82" x2="105" y2="170" stroke="#ff7a18" stroke-width="2" marker-end="url(#ok)"/>
+        <line x1="260" y1="82" x2="315" y2="170" stroke="#ff7a18" stroke-width="2" marker-end="url(#ok)"/>
+        <rect x="20" y="176" width="170" height="86" rx="12" fill="#1d2a4d" stroke="#2ec4b6" stroke-width="2"/>
+        <text x="105" y="204" text-anchor="middle" fill="#f6f4ef" font-family="JetBrains Mono" font-size="14" font-weight="700">Oyuncu</text>
+        <text x="105" y="226" text-anchor="middle" fill="#9aa3bd" font-family="JetBrains Mono" font-size="10">+ envanter</text>
+        <text x="105" y="244" text-anchor="middle" fill="#9aa3bd" font-family="JetBrains Mono" font-size="10">+ esya_topla()</text>
+        <rect x="230" y="176" width="170" height="86" rx="12" fill="#1d2a4d" stroke="#2ec4b6" stroke-width="2"/>
+        <text x="315" y="204" text-anchor="middle" fill="#f6f4ef" font-family="JetBrains Mono" font-size="14" font-weight="700">Düşman</text>
+        <text x="315" y="226" text-anchor="middle" fill="#9aa3bd" font-family="JetBrains Mono" font-size="10">+ hasar_gucu</text>
+        <text x="315" y="244" text-anchor="middle" fill="#9aa3bd" font-family="JetBrains Mono" font-size="10">+ saldir()</text>
+        <text x="210" y="292" text-anchor="middle" fill="#7f8bb0" font-family="JetBrains Mono" font-size="10">kalıtım (inheritance) →</text>
+      </svg>
+
+      <div class="izgara" style="grid-template-columns:1fr 1fr">
+        <div class="kart"><h3>Class</h3><p>Varlığın kalıbı — özellik ve davranış planı.</p></div>
+        <div class="kart"><h3>Object</h3><p>Kalıptan üretilen gerçek, yaşayan örnek.</p></div>
+        <div class="kart"><h3>Inheritance</h3><p>Ortak kodu bir kez yazıp devralmak.</p></div>
+        <div class="kart"><h3>Polymorphism</h3><p>Aynı çağrı, sınıfa göre farklı davranış.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 06 · PYTHON PROJEM ════════ -->
+<section class="sayfa" id="s06">
+  <span class="sayfa-no">sayfa <b>06</b>/17 · projem.py</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 1 · proje kanıtı</span>
+    <h2>Python Projem: <span class="todo">// TODO: proje adınız</span></h2>
+    <!-- ✏️ DÜZENLE: projenizi 2-3 cümleyle anlatın: ne yapıyor, neden yaptınız? -->
+    <p class="giris"><span class="todo">// TODO: Projenizin ne yaptığını, hangi problemi çözdüğünü ve en gurur duyduğunuz kısmını yazın.</span></p>
+
+    <div class="yanyana">
+      <div>
+        <h3>Kodumdan bir kesit</h3>
+        <!-- ✏️ DÜZENLE: aşağıdaki örneği kendi kodunuzun en anlamlı 20-25 satırıyla değiştirin -->
+<pre><code><span class="c"># TODO: Bu örneği kendi kodunuzla değiştirin</span>
+<span class="k">class</span> <span class="f">Dusman</span>(<span class="f">Karakter</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(self, isim, can, hiz, hasar_gucu):
+        <span class="f">super</span>().__init__(isim, can, hiz)
+        self.hasar_gucu = hasar_gucu
+
+    <span class="k">def</span> <span class="f">saldir</span>(self, hedef):
+        <span class="f">print</span>(<span class="s">f"{self.isim} → {hedef.isim}"</span>)
+        hedef.hasar_al(self.hasar_gucu)
+
+    <span class="k">def</span> <span class="f">etkiles</span>(self):  <span class="c"># çok biçimlilik</span>
+        <span class="k">return</span> <span class="s">f"{self.isim} devriye geziyor."</span></code></pre>
+      </div>
+      <figure class="gorsel-yeri" style="min-height:280px;justify-content:center">
+        <div class="gy-ikon">💻</div>
+        <p class="kurusun">Kodunuzun ve terminal çıktısının IDE üzerindeki ekran görüntüsü</p>
+        <span class="gy-kod">&lt;img src="gorseller/python-ide.png" alt="Python projem IDE görüntüsü"&gt;</span>
+      </figure>
+    </div>
+
+    <table>
+      <tr><th>satır sayısı</th><th>kullandığım yapılar</th><th>github bağlantısı</th></tr>
+      <tr>
+        <td><span class="todo">// TODO: örn. 140</span></td>
+        <td><span class="todo">// TODO: örn. class, kalıtım, liste, döngü</span></td>
+        <td><span class="todo">// TODO: github.com/kullaniciadi/proje</span></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 07 · GÖRSEL ARAYÜZ ════════ -->
+<section class="sayfa koyu" id="s07">
+  <span class="sayfa-no">sayfa <b>07</b>/17 · bolum-2.py</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 2 · görsel programlama & veri arayüzleri</span>
+    <h2>Kodum İlk Kez Ekranda "Göründü"</h2>
+    <p class="giris">Terminaldeki siyah ekran, <b>Streamlit</b> ile kaydırıcıları ve grafikleri
+    olan gerçek bir uygulamaya dönüştü. Yazdığım algoritmanın sonucunu bir kaydırıcıyı
+    hareket ettirerek anında görmek, "kod çalışıyor" demekten çok daha güçlü:
+    <b>kodum artık bir ürün.</b></p>
+
+    <div class="yanyana">
+<pre><code><span class="k">import</span> streamlit <span class="k">as</span> st
+
+st.title(<span class="s">"🎮 Oyun Dengesi Simülatörü"</span>)
+
+can   = st.slider(<span class="s">"Düşman Canı"</span>, 20, 200, 60)
+hasar = st.slider(<span class="s">"Vuruş Gücü"</span>, 5, 50, 15)
+
+gereken = -(-can // hasar)  <span class="c"># yukarı yuvarla</span>
+st.metric(<span class="s">"Gerekli Vuruş"</span>, gereken)
+st.progress(<span class="f">min</span>(hasar / can, 1.0))</code></pre>
+      <figure class="gorsel-yeri" style="min-height:260px;justify-content:center">
+        <div class="gy-ikon">📊</div>
+        <p class="kurusun">Kendi Streamlit arayüzünüzün ekran görüntüsü</p>
+        <span class="gy-kod">&lt;img src="gorseller/streamlit.png" alt="Streamlit arayüzüm"&gt;</span>
+      </figure>
+    </div>
+
+    <p style="margin-top:1rem"><b>Arayüzümde neyi görselleştirdim?</b>
+    <span class="todo">// TODO: örn. "Oyunumdaki düşman zorluğunu dengelemek için vuruş hesaplayıcısı yaptım."</span></p>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 08 · OYUN PROJEM ════════ -->
+<section class="sayfa" id="s08">
+  <span class="sayfa-no">sayfa <b>08</b>/17 · oyunum.exe</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 2 · oyun geliştirme</span>
+    <h2>Oyun Projem: <span class="todo">// TODO: oyununuzun adı</span></h2>
+    <p class="giris"><span class="todo">// TODO: Oyununuzu tanıtın — türü nedir (platform? bulmaca?), amacı ne, oyuncu ne yapıyor?</span></p>
+
+    <figure class="gorsel-yeri" style="min-height:300px;justify-content:center">
+      <div class="gy-ikon">🕹️</div>
+      <p class="kurusun">Oyununuzdan bir ekran görüntüsü veya kısa GIF — en aksiyonlu anı seçin!</p>
+      <span class="gy-kod">&lt;img src="gorseller/oyun.gif" alt="Oyunumdan bir sahne"&gt;</span>
+    </figure>
+
+    <div class="izgara uc">
+      <div class="kart"><span class="ikon">⚙️</span><h3>Mekanikler</h3><p><span class="todo">// TODO: örn. zıplama, can sistemi, puan toplama</span></p></div>
+      <div class="kart"><span class="ikon">🧠</span><h3>En zor kısım</h3><p><span class="todo">// TODO: örn. çarpışma kontrolü — nasıl çözdünüz?</span></p></div>
+      <div class="kart"><span class="ikon">🚀</span><h3>Sonraki sürümde</h3><p><span class="todo">// TODO: örn. yeni bölümler, ses efektleri</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 09 · WEB TEKNOLOJİLERİM ════════ -->
+<section class="sayfa koyu" id="s09">
+  <span class="sayfa-no">sayfa <b>09</b>/17 · bolum-3.html</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 3 · web altyapısı</span>
+    <h2>İnterneti Kullanan Değil, İnşa Eden Taraf</h2>
+    <p class="giris">HTML ile sayfanın <b>iskeletini</b>, CSS ile <b>kimliğini</b> kurdum.
+    Şu an okuduğunuz bu portfolyo bile o derslerin ürünü. En önemli alışkanlığım:
+    dosya ve adres isimlerinde <b>her zaman küçük harf</b> kullanmak — çünkü web'de
+    <code>Sayfa.html</code> ile <code>sayfa.html</code> aynı şey değildir.</p>
+
+    <div class="yanyana">
+<pre><code><span class="c">&lt;!-- sergi kartı: her proje bir kapı --&gt;</span>
+&lt;<span class="k">article</span> <span class="f">class</span>=<span class="s">"kart"</span>&gt;
+  &lt;<span class="k">h2</span>&gt;Proje 01 · Antik Vazo&lt;/<span class="k">h2</span>&gt;
+  &lt;<span class="k">p</span>&gt;3D taramayla dijitalleşen eser.&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">a</span> <span class="f">href</span>=<span class="s">"https://kullaniciadi.github.io/sergi/vazo"</span>&gt;
+    ar deneyimini aç →
+  &lt;/<span class="k">a</span>&gt;
+&lt;/<span class="k">article</span>&gt;</code></pre>
+      <div>
+        <div class="izgara" style="grid-template-columns:1fr">
+          <div class="kart"><span class="ikon">🏗️</span><h3>HTML</h3><p>Başlıklar, listeler, bağlantılar, görseller — anlamlı iskelet.</p></div>
+          <div class="kart"><span class="ikon">🎨</span><h3>CSS</h3><p>Renk paleti, yazı tipleri, grid düzeni, karanlık tema.</p></div>
+          <div class="kart"><span class="ikon">📱</span><h3>Duyarlılık</h3><p>Sayfam telefonda da bilgisayarda da düzgün görünüyor.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 10 · GITHUB PAGES YAYINIM ════════ -->
+<section class="sayfa" id="s10">
+  <span class="sayfa-no">sayfa <b>10</b>/17 · yayin.sh</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 3 · yayınlama</span>
+    <h2>Sitem Artık Tüm Dünyaya Açık</h2>
+    <p class="giris">Bir web sitesi bilgisayarda dururken sadece bir dosyadır; yayınlandığında
+    <b>bir eser</b> olur. GitHub Pages ile sitemi ücretsiz ve kalıcı olarak internete taşıdım:</p>
+
+    <div class="akis">
+      <div class="adim"><span class="top">1</span><h3>Depo aç</h3><p>GitHub'da <b>tamamen küçük harfli</b> bir depo oluşturdum.</p></div>
+      <div class="adim"><span class="top">2</span><h3>Yükle</h3><p>index.html ve gorseller klasörünü depoya gönderdim.</p></div>
+      <div class="adim"><span class="top">3</span><h3>Pages'i aç</h3><p>Settings → Pages → main branch seçtim.</p></div>
+      <div class="adim"><span class="top">4</span><h3>Paylaş</h3><p>Adresimi QR koda dönüştürüp sergiye astım.</p></div>
+    </div>
+
+    <div class="url-kutu"><span class="nokta"></span>
+      https://<span class="todo">// TODO: kullaniciadi</span>.github.io/<span class="todo">// TODO: depo-adi</span>
+    </div>
+
+    <figure class="gorsel-yeri">
+      <div class="gy-ikon">🌍</div>
+      <p class="kurusun">Yayındaki sitenizin tarayıcıda (adres çubuğu görünecek şekilde) ekran görüntüsü</p>
+      <span class="gy-kod">&lt;img src="gorseller/site-yayinda.png" alt="Yayındaki web sitem"&gt;</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 11 · AR SERGİM ════════ -->
+<section class="sayfa koyu" id="s11">
+  <span class="sayfa-no">sayfa <b>11</b>/17 · ar-sergi.html</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 3 · artırılmış gerçeklik</span>
+    <h2>Eserim, Ziyaretçinin Telefonunda Canlanıyor</h2>
+    <p class="giris">Web sayfam bir vitrinden fazlası: <b>AR deneyimimin kapısı.</b>
+    Sergi alanındaki QR kodu okutan herkes, 3D modelimi kendi telefonunun kamerasıyla
+    gerçek mekânın içine yerleştirebiliyor. Duvarları olmayan bir sergi.</p>
+
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem">
+      <div class="qr" aria-label="QR kod yer tutucu">
+        <span>⬛</span>
+        // TODO: kendi QR<br>kodunuzu ekleyin
+      </div>
+      <div class="akis" style="flex:1;min-width:280px">
+        <div class="adim"><span class="top">1</span><h3>Tara</h3><p>Ziyaretçi telefon kamerasıyla QR kodu okutur.</p></div>
+        <div class="adim"><span class="top">2</span><h3>İzin ver</h3><p>Sayfa açılır, kamera erişimine izin verilir.</p></div>
+        <div class="adim"><span class="top">3</span><h3>Yerleştir</h3><p>3D modelim zemine yerleşir; etrafında dolaşılabilir.</p></div>
+      </div>
+    </div>
+
+    <figure class="gorsel-yeri">
+      <div class="gy-ikon">📱</div>
+      <p class="kurusun">Sergide QR kodu tarayan birinin fotoğrafı veya AR ekran kaydınızdan bir kare</p>
+      <span class="gy-kod">&lt;img src="gorseller/ar-deneyim.png" alt="AR deneyimim sergide"&gt;</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 12 · BLENDER MODELLERİM ════════ -->
+<section class="sayfa" id="s12">
+  <span class="sayfa-no">sayfa <b>12</b>/17 · bolum-4.blend</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 4 · 3d modelleme</span>
+    <h2>Blender'da Şekil Verdiğim Fikirler</h2>
+    <p class="giris">Boş bir küpten başlayıp <b>vertex, edge ve face</b> düzenleyerek kendi
+    modellerimi inşa ettim. Modifier'larla simetri kurdum, malzemelerle yüzeylere
+    karakter kazandırdım. En sevdiğim üç çalışmam:</p>
+
+    <div class="izgara uc">
+      <figure class="gorsel-yeri" style="margin:0">
+        <div class="gy-ikon">🗿</div>
+        <p class="kurusun"><span class="todo">// TODO: model 1 adı</span></p>
+        <span class="gy-kod">&lt;img src="gorseller/model1.png"&gt;</span>
+      </figure>
+      <figure class="gorsel-yeri" style="margin:0">
+        <div class="gy-ikon">🏺</div>
+        <p class="kurusun"><span class="todo">// TODO: model 2 adı</span></p>
+        <span class="gy-kod">&lt;img src="gorseller/model2.png"&gt;</span>
+      </figure>
+      <figure class="gorsel-yeri" style="margin:0">
+        <div class="gy-ikon">🤖</div>
+        <p class="kurusun"><span class="todo">// TODO: model 3 adı</span></p>
+        <span class="gy-kod">&lt;img src="gorseller/model3.png"&gt;</span>
+      </figure>
+    </div>
+
+    <table>
+      <tr><th>en karmaşık modelim</th><th>poligon sayısı</th><th>kullandığım teknikler</th></tr>
+      <tr>
+        <td><span class="todo">// TODO</span></td>
+        <td><span class="todo">// TODO: örn. 12.400</span></td>
+        <td><span class="todo">// TODO: örn. mirror, subdivision, sculpt</span></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 13 · TARAMA & 3D BASKI ════════ -->
+<section class="sayfa koyu" id="s13">
+  <span class="sayfa-no">sayfa <b>13</b>/17 · baski.gcode</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 4 · tersine mühendislik & fiziksel üretim</span>
+    <h2>Dijitalden Elle Tutulura</h2>
+    <p class="giris">Gerçek bir nesneyi <b>3D tarayıcıyla</b> dijitalleştirdim, taramadan
+    gelen mesh hatalarını onardım ve modeli dilimleyip <b>3D yazıcıya</b> gönderdim.
+    Saatler sonra elimde, ekranda tasarladığım nesnenin ta kendisi vardı.</p>
+
+    <div class="akis">
+      <div class="adim"><span class="top">1</span><h3>Tara</h3><p>Nesneyi 3D tarayıcıyla dijitalleştirdim.</p></div>
+      <div class="adim"><span class="top">2</span><h3>Onar</h3><p>Delikleri kapattım, mesh'i temizledim.</p></div>
+      <div class="adim"><span class="top">3</span><h3>Dilimle</h3><p>Slicer'da katman ve destek ayarı yaptım.</p></div>
+      <div class="adim"><span class="top">4</span><h3>Bas</h3><p>Baskıyı takip ettim, yüzeyi temizledim.</p></div>
+    </div>
+
+    <div class="yanyana" style="margin-top:1.4rem">
+      <figure class="gorsel-yeri" style="margin:0;min-height:220px;justify-content:center">
+        <div class="gy-ikon">🧊</div>
+        <p class="kurusun">3D baskıdan çıkmış modelinizin fotoğrafı</p>
+        <span class="gy-kod">&lt;img src="gorseller/baski.jpg" alt="3D baskım"&gt;</span>
+      </figure>
+      <table style="margin-top:0">
+        <tr><th>baskı ayarım</th><th>değer</th></tr>
+        <tr><td>katman yüksekliği</td><td><span class="todo">// TODO: örn. 0.2 mm</span></td></tr>
+        <tr><td>doluluk (infill)</td><td><span class="todo">// TODO: örn. %15</span></td></tr>
+        <tr><td>baskı süresi</td><td><span class="todo">// TODO: örn. 4 sa 20 dk</span></td></tr>
+        <tr><td>filament</td><td><span class="todo">// TODO: örn. turuncu PLA</span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 14 · UNITY DİJİTAL İKİZ ════════ -->
+<section class="sayfa" id="s14">
+  <span class="sayfa-no">sayfa <b>14</b>/17 · dijital-ikiz.cs</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">bölüm 4 · unity & c#</span>
+    <h2>Aynı Model, İki Dünyada Yaşıyor</h2>
+    <p class="giris">3D bastığım modelin dijital kopyasını <b>Unity</b>'ye aktardım ve
+    <b>C#</b> ile ona fizik kazandırdım: artık yerçekimine tabi, oyuncuya tepki veriyor,
+    çarpınca ses çıkarıyor. Masamda duran nesnenin <b>dijital ikizi</b> oyunumun içinde.</p>
+
+    <div class="yanyana">
+<pre><code><span class="k">using</span> UnityEngine;
+
+[<span class="f">RequireComponent</span>(<span class="k">typeof</span>(Rigidbody))]
+<span class="k">public class</span> <span class="f">EtkilesimliObje</span> : MonoBehaviour
+{
+    [SerializeField] <span class="k">float</span> itmeKuvveti = 4f;
+    Rigidbody rb;
+
+    <span class="k">void</span> <span class="f">Awake</span>() =&gt; rb = GetComponent&lt;Rigidbody&gt;();
+
+    <span class="k">void</span> <span class="f">OnCollisionEnter</span>(Collision temas)
+    {
+        <span class="k">if</span> (!temas.gameObject.CompareTag(<span class="s">"Oyuncu"</span>)) <span class="k">return</span>;
+        Vector3 yon = (transform.position -
+                       temas.transform.position).normalized;
+        rb.AddForce(yon * itmeKuvveti, ForceMode.Impulse);
+    }
+}</code></pre>
+      <figure class="gorsel-yeri" style="min-height:280px;justify-content:center">
+        <div class="gy-ikon">👯</div>
+        <p class="kurusun">3D baskınız ile Unity sahnesindeki dijital ikizinin yan yana fotoğrafı</p>
+        <span class="gy-kod">&lt;img src="gorseller/dijital-ikiz.jpg" alt="Fiziksel model ve dijital ikizi"&gt;</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 15 · BECERİ HARİTAM ════════ -->
+<section class="sayfa koyu" id="s15">
+  <span class="sayfa-no">sayfa <b>15</b>/17 · beceriler.json</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">// dönem sonu durum raporu</span>
+    <h2>Beceri Haritam</h2>
+    <p class="giris">Dürüst bir öz değerlendirme: nerede güçlüyüm, nerede yolun başındayım.
+    <span class="kurusun">(✏️ Her becerinin <code>--seviye</code> değerini kendinize göre güncelleyin.)</span></p>
+
+    <div class="yanyana" style="margin-top:1.6rem">
+      <div>
+        <div class="beceri"><div class="ust"><span>🐍 python & oop</span><span class="todo">%75</span></div><div class="yol"><div class="dolgu" style="--seviye:75%"></div></div></div>
+        <div class="beceri"><div class="ust"><span>🎮 oyun geliştirme</span><span class="todo">%60</span></div><div class="yol"><div class="dolgu" style="--seviye:60%"></div></div></div>
+        <div class="beceri"><div class="ust"><span>🌐 html & css</span><span class="todo">%70</span></div><div class="yol"><div class="dolgu" style="--seviye:70%"></div></div></div>
+      </div>
+      <div>
+        <div class="beceri"><div class="ust"><span>🧊 blender 3d</span><span class="todo">%55</span></div><div class="yol"><div class="dolgu" style="--seviye:55%"></div></div></div>
+        <div class="beceri"><div class="ust"><span>🖨️ 3d baskı</span><span class="todo">%65</span></div><div class="yol"><div class="dolgu" style="--seviye:65%"></div></div></div>
+        <div class="beceri"><div class="ust"><span>⚙️ unity & c#</span><span class="todo">%45</span></div><div class="yol"><div class="dolgu" style="--seviye:45%"></div></div></div>
+      </div>
+    </div>
+
+    <p style="margin-top:1.4rem"><b>Gelecek dönem en çok geliştirmek istediğim beceri:</b>
+    <span class="todo">// TODO: örn. "Unity'de kendi karakter kontrolcümü yazmak"</span></p>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 16 · ZAMAN ÇİZELGEM ════════ -->
+<section class="sayfa" id="s16">
+  <span class="sayfa-no">sayfa <b>16</b>/17 · gunluk.log</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">// dönemin kilometre taşları</span>
+    <h2>Zaman Çizelgem</h2>
+    <ul class="zaman">
+      <li><span class="tarih"><span class="todo">// TODO: ay/yıl</span></span><h3>İlk "Merhaba Dünya"</h3><p>Python'da ilk programımı çalıştırdım.</p></li>
+      <li><span class="tarih"><span class="todo">// TODO: ay/yıl</span></span><h3>İlk sınıfımı yazdım</h3><p>OOP ile karakter sistemimi kurdum.</p></li>
+      <li><span class="tarih"><span class="todo">// TODO: ay/yıl</span></span><h3>Oyunum oynanabilir oldu</h3><p><span class="todo">// TODO: oyununuzun adını yazın</span> ilk kez baştan sona oynandı.</p></li>
+      <li><span class="tarih"><span class="todo">// TODO: ay/yıl</span></span><h3>Sitem yayına girdi</h3><p>GitHub Pages'te ilk ziyaretçimi ağırladım.</p></li>
+      <li><span class="tarih"><span class="todo">// TODO: ay/yıl</span></span><h3>İlk 3D baskım elimde</h3><p>Tasarladığım nesneye ilk kez dokundum.</p></li>
+      <li><span class="tarih"><span class="todo">// TODO: ay/yıl</span></span><h3>Dönem sonu sergisi</h3><p>Projelerimi ziyaretçilere sundum. <span class="todo">// TODO: sergiden bir anınızı ekleyin</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════ SAYFA 17 · İLETİŞİM & HEDEFLER ════════ -->
+<section class="sayfa koyu" id="s17">
+  <span class="sayfa-no">sayfa <b>17</b>/17 · iletisim.html</span>
+  <div class="icerik belir-js">
+    <span class="gozkasi">// devamı gelecek…</span>
+    <h2>Bu Bir Bitiş Değil, Sürüm 1.0</h2>
+    <p class="giris">Bu portfolyo, bir dönemin değil bir <b>başlangıcın</b> kanıtı.
+    Kod yazmayı değil; fikri ürüne, ürünü paylaşılabilir değere dönüştürmeyi öğrendim.
+    Sıradaki hedefim: <span class="todo">// TODO: örn. "Oyunumu itch.io'da yayınlamak" / "Robotik atölyesine katılmak"</span></p>
+
+    <div class="izgara uc" style="margin-top:1.8rem">
+      <div class="kart"><span class="ikon">🐙</span><h3>GitHub</h3><p><span class="todo">// TODO: github.com/kullaniciadi</span></p></div>
+      <div class="kart"><span class="ikon">🌐</span><h3>Portfolyo Adresim</h3><p><span class="todo">// TODO: kullaniciadi.github.io/portfolyom</span></p></div>
+      <div class="kart"><span class="ikon">✉️</span><h3>E-posta</h3><p><span class="todo">// TODO: adiniz@ornek.com</span></p></div>
+    </div>
+
+    <p style="margin-top:2.2rem;font-family:var(--mono);font-size:.95rem;color:#ffb072">
+      // "Öğrenmeyi bırakırsan sürüm güncellemesi alamazsın." — <span class="todo">TODO: kendi mottonuzu yazın</span>
+    </p>
+  </div>
+</section>
+
+<footer>
+  gençlik merkezi bilişim atölyesi · ders sonu portfolyosu · <span id="yil"></span> ·
+  bu sayfa öğrencisi tarafından html & css ile kodlanmıştır 🧡
+</footer>
+
+<script>
+/* ── İçindekiler aç/kapa ── */
+function menuAc(a){document.getElementById('icindekiler').classList.toggle('acik',a)}
+
+/* ── Kaydırma ilerlemesi + aktif sayfa sayacı ── */
+const sayfalar=[...document.querySelectorAll('.sayfa')];
+const sayac=document.getElementById('aktif');
+const cubuk=document.getElementById('cubuk');
+
+const goz=new IntersectionObserver(girisler=>{
+  girisler.forEach(g=>{
+    if(g.isIntersecting){
+      const i=sayfalar.indexOf(g.target)+1;
+      sayac.textContent=String(i).padStart(2,'0');
+    }
+  });
+},{threshold:.4});
+sayfalar.forEach(s=>goz.observe(s));
+
+addEventListener('scroll',()=>{
+  const y=scrollY/(document.body.scrollHeight-innerHeight);
+  cubuk.style.width=(y*100)+'%';
+},{passive:true});
+
+/* ── Bölümler kaydırdıkça belirsin ── */
+const belir=new IntersectionObserver(girisler=>{
+  girisler.forEach(g=>{if(g.isIntersecting){g.target.classList.add('goster');belir.unobserve(g.target)}});
+},{threshold:.12});
+document.querySelectorAll('.belir-js').forEach(e=>belir.observe(e));
+
+/* ── Yıl ── */
+document.getElementById('yil').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
